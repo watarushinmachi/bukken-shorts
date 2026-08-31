@@ -207,35 +207,72 @@
   .send:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   dialog {
-    border: 1px solid var(--line); border-radius: 12px;
+    border: 1px solid var(--line); border-radius: 14px;
     background: var(--surface); color: var(--ink);
-    max-width: 560px; width: calc(100% - 32px); padding: 20px;
+    max-width: 520px; width: calc(100% - 24px); padding: 24px 20px 22px;
     box-shadow: var(--shadow);
+    position: relative;
   }
-  dialog::backdrop { background: rgba(0, 0, 0, .45); }
-  dialog h2 { margin: 0 0 6px; font-size: 17px; }
-  dialog p { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); }
-  #out {
-    width: 100%; min-height: 200px; resize: vertical;
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog h2 { margin: 0 0 18px; font-size: 19px; line-height: 1.45; text-wrap: balance; }
+  dialog .eyebrow { margin-bottom: 6px; }
+
+  .x {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px; line-height: 1; font-size: 18px;
+    cursor: pointer; color: var(--ink-2);
+    background: none; border: 0; border-radius: 8px;
+  }
+  .x:hover { color: var(--ink); background: var(--surface-2); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .step { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding-bottom: 18px; position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: ""; position: absolute; left: 13.5px; top: 30px; bottom: 4px;
+    width: 1.5px; background: var(--line);
+  }
+  .step:last-child::before { display: none; }
+
+  .stepno {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 12px; line-height: 1.7;
-    background: var(--surface-2); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 8px; padding: 12px;
-  }
-  .dlg-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .dlg-actions button { flex: 1; }
-  .copy {
-    font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+    font-size: 13px; font-weight: 500;
     background: var(--accent); color: var(--ground);
-    border: 0; border-radius: 8px; padding: 11px 16px;
+    position: relative; z-index: 1;
   }
-  .copy:disabled { opacity: .55; cursor: default; }
-  .close {
-    font: inherit; font-size: 14px; cursor: pointer;
-    background: var(--surface); color: var(--ink-2);
-    border: 1px solid var(--line); border-radius: 8px; padding: 11px 16px;
+  .stepbody { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .steptxt { margin: 0; font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  .hint { margin: 0; font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+
+  .step.waiting .stepno { background: var(--surface-2); color: var(--ink-2); }
+  .step.waiting .steptxt { color: var(--ink-2); }
+  .step.waiting .bigbtn { background: var(--surface-2); color: var(--ink-2); box-shadow: none; }
+  .step.done .stepno { background: var(--accent-soft); color: var(--accent); font-size: 15px; }
+  .step.done .steptxt { color: var(--ink-2); }
+
+  #out, #out2 {
+    width: 100%; min-height: 132px; resize: vertical;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; line-height: 1.75;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px;
   }
-  .fallback { margin: 12px 0 0; font-size: 12px; color: var(--ink-2); }
+  #out2 { margin-bottom: 14px; }
+
+  .bigbtn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+    background: var(--accent); color: var(--ground);
+    border: 0; border-radius: 9px; padding: 13px 16px;
+  }
+  .bigbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .bigbtn:disabled { opacity: .55; cursor: default; }
+  .line { background: #06c755; color: #fff; }
+  .step.waiting .line { background: var(--surface-2); color: var(--ink-2); }
+
+  #sendLead { margin: -8px 0 14px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
   .linkish {
     font: inherit; font-size: 12px; cursor: pointer;
     background: none; border: 0; padding: 0;
@@ -262,7 +299,7 @@
   <header>
     <p class="eyebrow">物件ハンターズ / ショート制作</p>
     <h1>ショートを作らない動画を選んでください</h1>
-    <p class="lead">これまでの長尺25本です。<strong>売れてしまった物件など、ショートにしないでほしい動画をタップ</strong>してください。タップしなかったものは、こちらでショートを作ります。選び終わったら下の「選び終わった」を押してください。</p>
+    <p class="lead">これまでの長尺25本です。<strong>売れてしまった物件など、ショートにしないでほしい動画をタップ</strong>してください。タップしなかったものは、こちらでショートを作ります。選び終わったら下のボタンを押すと、LINEで送る内容ができます。</p>
   </header>
 
   <div class="tools">
@@ -512,14 +549,41 @@
 </div>
 
 <dialog id="dlg">
-  <h2 id="dlgTitle">この内容で送ります</h2>
-  <p id="dlgLead">内容を確認して「送信」を押してください。</p>
-  <textarea id="out" readonly></textarea>
-  <div class="dlg-actions">
-    <button type="button" class="copy" id="submit">送信</button>
-    <button type="button" class="close" id="close">戻る</button>
-  </div>
-  <p class="fallback" id="fallback" hidden>うまく送れないときは <button type="button" class="linkish" id="copy">この内容をコピー</button> して、LINEに貼ってください。</p>
+  <button type="button" class="x" id="close" aria-label="閉じる">×</button>
+
+  <!-- 送信先が未設定のとき：コピーしてLINEで送ってもらう -->
+  <section id="modeLine">
+    <p class="eyebrow">あと2ステップ</p>
+    <h2>選んだ内容を、LINEで送ってください</h2>
+
+    <ol class="steps">
+      <li class="step done-target" id="step1">
+        <span class="stepno">1</span>
+        <div class="stepbody">
+          <p class="steptxt">下の内容をコピーします</p>
+          <textarea id="out" readonly aria-label="送る内容"></textarea>
+          <button type="button" class="bigbtn" id="copy">この内容をコピー</button>
+        </div>
+      </li>
+      <li class="step waiting" id="step2">
+        <span class="stepno">2</span>
+        <div class="stepbody">
+          <p class="steptxt">LINEのトークに貼り付けて、送信します</p>
+          <a class="bigbtn line" id="lineOpen" href="#" target="_blank" rel="noopener">LINEを開く</a>
+          <p class="hint">開いたら、入力欄を長押し →「ペースト」→ 送信してください。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 送信先が設定ずみのとき：ボタン1つで送る -->
+  <section id="modeSend" hidden>
+    <h2 id="sendTitle">この内容で送ります</h2>
+    <p id="sendLead">内容を確認して「送信」を押してください。</p>
+    <textarea id="out2" readonly aria-label="送る内容"></textarea>
+    <button type="button" class="bigbtn" id="submit">送信する</button>
+    <p class="hint" id="fallback" hidden>うまく送れないときは <button type="button" class="linkish" id="copy2">この内容をコピー</button> して、LINEに貼ってください。</p>
+  </section>
 </dialog>
 
 <script>
@@ -607,18 +671,39 @@
     return lines.join("\n");
   }
 
-  const dlgTitle = document.getElementById("dlgTitle");
-  const dlgLead = document.getElementById("dlgLead");
+  const out2 = document.getElementById("out2");
+  const modeLine = document.getElementById("modeLine");
+  const modeSend = document.getElementById("modeSend");
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+  const copyBtn = document.getElementById("copy");
+  const lineOpen = document.getElementById("lineOpen");
+  const sendTitle = document.getElementById("sendTitle");
+  const sendLead = document.getElementById("sendLead");
   const submitBtn = document.getElementById("submit");
   const fallback = document.getElementById("fallback");
 
   document.getElementById("send").addEventListener("click", function () {
-    out.value = buildText();
-    dlgTitle.textContent = "この内容で送ります";
-    dlgLead.textContent = ENDPOINT ? "内容を確認して「送信」を押してください。" : "「コピー」を押してから、LINEの入力欄で長押し → 貼り付けです。";
-    submitBtn.textContent = ENDPOINT ? "送信" : "コピー";
+    const text = buildText();
+    out.value = text;
+    out2.value = text;
+
+    modeLine.hidden = !!ENDPOINT;
+    modeSend.hidden = !ENDPOINT;
+
+    // 手順1に戻す
+    step1.classList.remove("done");
+    step2.classList.add("waiting");
+    copyBtn.textContent = "この内容をコピー";
+    copyBtn.disabled = false;
+    lineOpen.href = "https://line.me/R/share?text=" + encodeURIComponent(text);
+
+    sendTitle.textContent = "この内容で送ります";
+    sendLead.textContent = "内容を確認して「送信する」を押してください。";
+    submitBtn.textContent = "送信する";
     submitBtn.disabled = false;
     fallback.hidden = true;
+
     if (typeof dlg.showModal === "function") { dlg.showModal(); } else { dlg.setAttribute("open", ""); }
   });
 
@@ -626,27 +711,35 @@
     if (typeof dlg.close === "function") { dlg.close(); } else { dlg.removeAttribute("open"); }
   });
 
-  function copyText(btn, label) {
-    out.focus();
-    out.select();
-    out.setSelectionRange(0, out.value.length);
+  function copyText(area, btn, label, onDone) {
+    area.focus();
+    area.select();
+    area.setSelectionRange(0, area.value.length);
     function done(ok) {
-      btn.textContent = ok ? "コピーしました" : "長押しで選んでコピーしてください";
+      btn.textContent = ok ? "コピーしました" : "上の枠を長押しして、コピーしてください";
+      if (ok && onDone) { onDone(); }
       setTimeout(function () { btn.textContent = label; }, 2400);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(out.value).then(function () { done(true); }, function () { done(false); });
+      navigator.clipboard.writeText(area.value).then(function () { done(true); }, function () { done(false); });
     } else {
       done(false);
     }
   }
 
-  document.getElementById("copy").addEventListener("click", function () {
-    copyText(this, "この内容をコピー");
+  copyBtn.addEventListener("click", function () {
+    copyText(out, copyBtn, "もう一度コピー", function () {
+      step1.classList.add("done");
+      step1.querySelector(".stepno").textContent = "✓";
+      step2.classList.remove("waiting");
+    });
+  });
+
+  document.getElementById("copy2").addEventListener("click", function () {
+    copyText(out2, this, "この内容をコピー");
   });
 
   submitBtn.addEventListener("click", function () {
-    if (!ENDPOINT) { copyText(submitBtn, "コピー"); return; }
     submitBtn.disabled = true;
     submitBtn.textContent = "送信中…";
     const payload = {
@@ -655,7 +748,7 @@
       excluded: VIDEOS.filter(function (v) { return excluded.has(v.n); })
         .map(function (v) { return { no: v.n, videoId: v.id, title: v.full }; }),
       note: note.value.trim(),
-      text: out.value
+      text: out2.value
     };
     fetch(ENDPOINT, {
       method: "POST",
@@ -663,13 +756,13 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     }).then(function () {
-      dlgTitle.textContent = "送信しました";
-      dlgLead.textContent = "ありがとうございます。この内容で進めます。ページはこのまま閉じて大丈夫です。";
+      sendTitle.textContent = "送信しました";
+      sendLead.textContent = "ありがとうございます。この内容で進めます。ページは閉じて大丈夫です。";
       submitBtn.textContent = "送信ずみ";
       fallback.hidden = false;
     }).catch(function () {
-      dlgTitle.textContent = "送信できませんでした";
-      dlgLead.textContent = "電波の届くところで、もう一度お試しください。";
+      sendTitle.textContent = "送信できませんでした";
+      sendLead.textContent = "電波の届くところで、もう一度お試しください。";
       submitBtn.disabled = false;
       submitBtn.textContent = "もう一度送信";
       fallback.hidden = false;
