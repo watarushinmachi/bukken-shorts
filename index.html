@@ -299,11 +299,10 @@
   <header>
     <p class="eyebrow">物件ハンターズ / ショート制作</p>
     <h1>ショートを作らない動画を選んでください</h1>
-    <p class="lead">これまでの長尺25本です。<strong>売れてしまった物件など、ショートにしないでほしい動画をタップ</strong>してください。タップしなかったものは、こちらでショートを作ります。選び終わったら下のボタンを押すと、LINEで送る内容ができます。</p>
+    <p class="lead">これまでの長尺25本です。<strong>ショートにしないでほしい動画をタップ</strong>してください。タップしなかったものは、こちらでショートを作ります。選び終わったら下のボタンを押すと送る内容ができるので、グループLINEに送ってください。</p>
   </header>
 
   <div class="tools">
-    <button type="button" class="tool" id="pickSold">タイトルに「売約済み」がある2本を選ぶ</button>
     <button type="button" class="tool" id="clear">選択をリセット</button>
   </div>
 
@@ -554,7 +553,7 @@
   <!-- 送信先が未設定のとき：コピーしてLINEで送ってもらう -->
   <section id="modeLine">
     <p class="eyebrow">あと2ステップ</p>
-    <h2>選んだ内容を、LINEで送ってください</h2>
+    <h2>選んだ内容を、グループLINEで送ってください</h2>
 
     <ol class="steps">
       <li class="step done-target" id="step1">
@@ -568,7 +567,7 @@
       <li class="step waiting" id="step2">
         <span class="stepno">2</span>
         <div class="stepbody">
-          <p class="steptxt">LINEのトークに貼り付けて、送信します</p>
+          <p class="steptxt">グループLINEに貼り付けて、送信します</p>
           <a class="bigbtn line" id="lineOpen" href="#" target="_blank" rel="noopener">LINEを開く</a>
           <p class="hint">開いたら、入力欄を長押し →「ペースト」→ 送信してください。</p>
         </div>
@@ -582,7 +581,7 @@
     <p id="sendLead">内容を確認して「送信」を押してください。</p>
     <textarea id="out2" readonly aria-label="送る内容"></textarea>
     <button type="button" class="bigbtn" id="submit">送信する</button>
-    <p class="hint" id="fallback" hidden>うまく送れないときは <button type="button" class="linkish" id="copy2">この内容をコピー</button> して、LINEに貼ってください。</p>
+    <p class="hint" id="fallback" hidden>うまく送れないときは <button type="button" class="linkish" id="copy2">この内容をコピー</button> して、グループLINEに貼ってください。</p>
   </section>
 </dialog>
 
@@ -630,14 +629,6 @@
       render();
       save();
     });
-  });
-
-  document.getElementById("pickSold").addEventListener("click", function () {
-    rows.forEach(function (row) {
-      if (row.dataset.sold === "1") excluded.add(Number(row.dataset.n));
-    });
-    render();
-    save();
   });
 
   document.getElementById("clear").addEventListener("click", function () {
